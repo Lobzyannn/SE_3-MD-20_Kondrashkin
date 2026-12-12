@@ -1,0 +1,202 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f2f5;
+        }
+        
+        form {
+            background: white;
+            padding: 2em 3em;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 320px;
+            box-sizing: border-box;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 1em;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.6em;
+            margin-top: 0.3em;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            border-color: #ff3b3b;
+            outline: none;
+        }
+        
+        .error {
+            color: #d93025;
+            font-size: 0.85em;
+            margin-top: 0.2em;
+            height: 1em;
+        }
+        
+        button {
+            width: 100%;
+            padding: 1em;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            background-color: #ff3b3b;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 1em;
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #cc2a2a;
+        }
+        
+        .message {
+            margin-top: 1em;
+            font-weight: bold;
+            text-align: center;
+            color: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="registerForm" novalidate>
+        <h2>Register</h2>
+        <label>
+            Username
+            <input type="text" name="username" id="username" required />
+            <span class="error" id="errorUsername"></span>
+        </label>
+
+        <label>
+            Email
+            <input type="email" name="email" id="email" />
+            <span class="error" id="errorEmail"></span>
+        </label>
+
+        <label>
+            Phone
+            <input type="tel" name="phone" id="phone" />
+            <span class="error" id="errorPhone"></span>
+        </label>
+
+        <label>
+            Password
+            <input type="password" name="password" id="password" required />
+            <span class="error" id="errorPassword"></span>
+        </label>
+        <label>
+            Password Confirmation
+            <input type="password" name="passwordConfirm" id="passwordConfirm" />
+            <span class="error" id="errorPasswordConfirm"></span>
+        </label>
+        <div class="message" id="message"></div>
+
+        <button type="button" id="registerBtn">Register</button>
+    </form>
+
+
+    <script>
+        const punctuation = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+
+        function validateUsername(username) {
+            return username.trim().length > 0;
+        }
+
+        function validateEmail(email) {
+            if (email.trim() === '') return true;
+            const re = /^.*@.*\.com$/;
+            return re.test(email);
+        }
+
+        function validatePhone(phone) {
+            return true;
+        }
+
+        function validatePassword(password) {
+            if (password.length < 8 || password.length > 24) return false;
+            if (!/[A-Z]/.test(password)) return false;
+            if (!/[0-9]/.test(password)) return false;
+            const specialChars = [...password].some(c => punctuation.includes(c));
+            if (!specialChars) return false;
+            return true;
+        }
+
+        document.getElementById('registerBtn').addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const passwordConfirm = document.getElementById('passwordConfirm').value;
+
+            let valid = true;
+            document.getElementById('errorUsername').textContent = '';
+            document.getElementById('errorEmail').textContent = '';
+            document.getElementById('errorPhone').textContent = '';
+            document.getElementById('errorPassword').textContent = '';
+            document.getElementById('message').textContent = '';
+
+            if (!validateUsername(username)) {
+                document.getElementById('errorUsername').textContent = 'Имя пользователя - обязательное поле!';
+                valid = false;
+            }
+
+            if (!validateEmail(email)) {
+                document.getElementById('errorEmail').textContent = 'Неверный фомат email!';
+                valid = false;
+            }
+
+            if (!validatePhone(phone)) {
+                document.getElementById('errorPhone').textContent = 'Неверный формат номера телефона!';
+                valid = false;
+            }
+
+            if (!validatePassword(password)) {
+                document.getElementById('errorPassword').textContent = 'Пароль должен содержать минимум 8 символов, максимум 24 символа, иметь хотя бы 1 цифру, 1 букву верхнего регистра, 1 спецсимвол.';
+                valid = false;
+            }
+
+            if (!validatePassword(passwordConfirm)) {
+                document.getElementById('errorPasswordConfirm').textContent = 'Пароль должен содержать минимум 8 символов, максимум 24 символа, иметь хотя бы 1 цифру, 1 букву верхнего регистра, 1 спецсимвол.';
+                valid = false;
+            }
+
+            if (valid) {
+                document.getElementById('message').textContent = 'Вы зарегестрированы!';
+                document.getElementById('errorUsername').textContent = ''
+                document.getElementById('errorEmail').textContent = ''
+                document.getElementById('errorPhone').textContent = ''
+                document.getElementById('errorPassword').textContent = ''
+                document.getElementById('errorPasswordConfirm').textContent = ''
+            } else {
+                document.getElementById('message').textContent = 'Ошибка ввода!';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
